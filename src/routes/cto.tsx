@@ -790,7 +790,7 @@ function CTOFooter() {
         <div className="text-sm">
           <div className="text-[11px] uppercase tracking-wider text-tech-cyan font-bold">Otras líneas</div>
           <ul className="mt-3 space-y-1.5">
-            <li><a href="/" className="hover:text-white transition">CFO Fractional · PROGRESIVA</a></li>
+            <li><a href="/cfo" className="hover:text-white transition">CFO Fractional · PROGRESIVA</a></li>
             <li><a href="#contacto" className="hover:text-white transition">Contacto</a></li>
           </ul>
         </div>

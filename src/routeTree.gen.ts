@@ -9,18 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LiderazgoFraccionalRouteImport } from './routes/liderazgo-fraccional'
 import { Route as CtoRouteImport } from './routes/cto'
+import { Route as CfoRouteImport } from './routes/cfo'
 import { Route as IndexRouteImport } from './routes/index'
 
-const LiderazgoFraccionalRoute = LiderazgoFraccionalRouteImport.update({
-  id: '/liderazgo-fraccional',
-  path: '/liderazgo-fraccional',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CtoRoute = CtoRouteImport.update({
   id: '/cto',
   path: '/cto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CfoRoute = CfoRouteImport.update({
+  id: '/cfo',
+  path: '/cfo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -31,48 +31,48 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cfo': typeof CfoRoute
   '/cto': typeof CtoRoute
-  '/liderazgo-fraccional': typeof LiderazgoFraccionalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cfo': typeof CfoRoute
   '/cto': typeof CtoRoute
-  '/liderazgo-fraccional': typeof LiderazgoFraccionalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cfo': typeof CfoRoute
   '/cto': typeof CtoRoute
-  '/liderazgo-fraccional': typeof LiderazgoFraccionalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cto' | '/liderazgo-fraccional'
+  fullPaths: '/' | '/cfo' | '/cto'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cto' | '/liderazgo-fraccional'
-  id: '__root__' | '/' | '/cto' | '/liderazgo-fraccional'
+  to: '/' | '/cfo' | '/cto'
+  id: '__root__' | '/' | '/cfo' | '/cto'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CfoRoute: typeof CfoRoute
   CtoRoute: typeof CtoRoute
-  LiderazgoFraccionalRoute: typeof LiderazgoFraccionalRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/liderazgo-fraccional': {
-      id: '/liderazgo-fraccional'
-      path: '/liderazgo-fraccional'
-      fullPath: '/liderazgo-fraccional'
-      preLoaderRoute: typeof LiderazgoFraccionalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/cto': {
       id: '/cto'
       path: '/cto'
       fullPath: '/cto'
       preLoaderRoute: typeof CtoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cfo': {
+      id: '/cfo'
+      path: '/cfo'
+      fullPath: '/cfo'
+      preLoaderRoute: typeof CfoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -87,8 +87,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CfoRoute: CfoRoute,
   CtoRoute: CtoRoute,
-  LiderazgoFraccionalRoute: LiderazgoFraccionalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
