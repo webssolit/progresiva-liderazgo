@@ -82,8 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Lovable App" },
       { name: "twitter:description", content: "Consultores de negocion , finaciero y de tecnologia. a la medida de sus necesidades" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/rD0h5plWKmNCO9Yp3k8oqQtfasH3/social-images/social-1778144212393-JL_Event.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/rD0h5plWKmNCO9Yp3k8oqQtfasH3/social-images/social-1778144212393-JL_Event.webp" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/rD0h5plWKmNCO9Yp3k8oqQtfasH3/social-images/social-1778504346434-Logo-Prog-480x478.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/rD0h5plWKmNCO9Yp3k8oqQtfasH3/social-images/social-1778504346434-Logo-Prog-480x478.webp" },
     ],
     links: [
       {
