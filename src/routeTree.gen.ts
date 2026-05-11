@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LiderazgoFraccionalRouteImport } from './routes/liderazgo-fraccional'
 import { Route as CtoRouteImport } from './routes/cto'
 import { Route as IndexRouteImport } from './routes/index'
 
+const LiderazgoFraccionalRoute = LiderazgoFraccionalRouteImport.update({
+  id: '/liderazgo-fraccional',
+  path: '/liderazgo-fraccional',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CtoRoute = CtoRouteImport.update({
   id: '/cto',
   path: '/cto',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cto': typeof CtoRoute
+  '/liderazgo-fraccional': typeof LiderazgoFraccionalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cto': typeof CtoRoute
+  '/liderazgo-fraccional': typeof LiderazgoFraccionalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cto': typeof CtoRoute
+  '/liderazgo-fraccional': typeof LiderazgoFraccionalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cto'
+  fullPaths: '/' | '/cto' | '/liderazgo-fraccional'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cto'
-  id: '__root__' | '/' | '/cto'
+  to: '/' | '/cto' | '/liderazgo-fraccional'
+  id: '__root__' | '/' | '/cto' | '/liderazgo-fraccional'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CtoRoute: typeof CtoRoute
+  LiderazgoFraccionalRoute: typeof LiderazgoFraccionalRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/liderazgo-fraccional': {
+      id: '/liderazgo-fraccional'
+      path: '/liderazgo-fraccional'
+      fullPath: '/liderazgo-fraccional'
+      preLoaderRoute: typeof LiderazgoFraccionalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cto': {
       id: '/cto'
       path: '/cto'
@@ -71,17 +88,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CtoRoute: CtoRoute,
+  LiderazgoFraccionalRoute: LiderazgoFraccionalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
