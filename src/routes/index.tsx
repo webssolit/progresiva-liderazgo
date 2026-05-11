@@ -333,7 +333,7 @@ const LEADERS: Leader[] = [
       "Estrategia de crecimiento",
     ],
     cta: "Ver servicio CFO Fractional",
-    href: "/",
+    href: "/cfo",
     icon: LineChart,
     internal: true,
   },
@@ -723,7 +723,7 @@ function HubFooter() {
           <span className="text-sm">© {new Date().getFullYear()} PROGRESIVA · Liderazgo Fraccional</span>
         </div>
         <div className="flex flex-wrap items-center gap-5 text-sm">
-          <Link to="/" className="hover:text-white transition">CFO Fractional</Link>
+          <Link to="/cfo" className="hover:text-white transition">CFO Fractional</Link>
           <Link to="/cto" className="hover:text-white transition">CTO Fractional</Link>
           <a href="#lideres" className="hover:text-white transition">CPO Fractional</a>
           <a href="#lideres" className="hover:text-white transition">CQO Fractional</a>
