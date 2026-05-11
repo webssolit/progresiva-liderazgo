@@ -26,7 +26,7 @@ import {
 import { useState } from "react";
 import logo from "@/assets/logo-progresiva.webp";
 
-export const Route = createFileRoute("/liderazgo-fraccional")({
+export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Liderazgo Fraccional para PYMEs | CFO, CTO, CPO y CQO Fractional | PROGRESIVA" },
